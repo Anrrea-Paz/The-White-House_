@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>THE WHITE HOUSE — Prestige Cleaning & Maintenance</title>
+
+  <!-- Fonts (used lightly) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* --------------------
+       THE WHITE HOUSE — single-file landing
+       - Replace assets/logo.png with your final transparent logo
+       - Replace hero background image if desired
+       -------------------- */
+    :root{
+      --gold:#c9a84b;
+      --gold-2:#e0bb63;
+      --bg:#070707;
+      --muted:#cfc9c2;
+      --white:#ffffff;
+      --card-bg: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.04);
+      --max-w:1200px;
+      --radius:14px;
+      --ff-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      --ff-serif: "Playfair Display", Georgia, serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:var(--ff-sans);
+      background:linear-gradient(180deg,#040404 0%, #0b0b0b 100%);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.55;
+    }
+    .container{width:90%;max-width:var(--max-w);margin:0 auto}
+
+    /* NAVBAR */
+    .navbar{
+      position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:center;
+      padding:18px 0;transition:background 300ms, box-shadow 300ms;
+    }
+    .navbar.scrolled{backdrop-filter: blur(6px); background: rgba(6,6,6,0.6); box-shadow:0 6px 20px rgba(0,0,0,0.6);}
+    .nav-inner{width:90%;max-width:var(--max-w);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand img{height:52px;width:auto;display:block}
+    .brand .word{font-family:var(--ff-serif);color:var(--gold);letter-spacing:1px;font-weight:600}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:10px}
+    .nav-links a:hover{color:var(--white);background:var(--glass)}
+
+    /* HERO */
+    .hero{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80');
+      background-size:cover;background-position:center;
+      filter:brightness(.45) saturate(.95);
+      z-index:0;
+    }
+    .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg, rgba(2,2,2,0.2), rgba(2,2,2,0.6))}
+    .hero-inner{position:relative;z-index:3;text-align:center;padding:120px 16px 80px;max-width:1100px}
+    .hero h1{font-family:var(--ff-serif);font-size:clamp(36px,6.5vw,84px);line-height:0.98;color:var(--gold);margin-bottom:18px;letter-spacing:-1px}
+    .hero p.lead{color:var(--white);opacity:.95;font-size:18px;margin-bottom:28px}
+    .hero .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .btn-primary{
+      background:linear-gradient(180deg,var(--gold),var(--gold-2));color:#070707;padding:14px 28px;border-radius:999px;border:none;font-weight:700;cursor:pointer;
+      box-shadow:0 10px 30px rgba(0,0,0,0.45);transition:transform .25s, box-shadow .25s;
+    }
+    .btn-primary:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(201,168,75,0.15)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:12px 20px;border-radius:12px}
+
+    /* SECTIONS */
+    section{padding:80px 0}
+    .section-title{font-family:var(--ff-serif);color:var(--gold);font-weight:700;font-size:26px;margin-bottom:22px;text-align:center}
+    .grid{display:grid;gap:24px}
+
+    /* Services */
+    .services .grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .service-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.04);overflow:hidden;transition:transform .28s, box-shadow .28s}
+    .service-card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(0,0,0,0.6)}
+    .service-card img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+    .service-card h3{color:var(--white);margin-bottom:8px}
+    .service-card p{color:var(--muted);font-size:14px}
+
+    /* Why choose us */
+    .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+    .why{background:var(--card-bg);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+    .why h4{color:var(--gold);margin-bottom:8px}
+    .why p{color:var(--muted);font-size:14px}
+
+    /* Testimonials — improved style */
+    .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .testimonial{
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);transition:transform .25s, box-shadow .25s;
+    }
+    .testimonial:hover{transform:translateY(-6px);box-shadow:0 30px 50px rgba(0,0,0,0.6)}
+    .quote{font-style:italic;color:var(--white);margin-bottom:12px}
+    .who{font-weight:700;color:var(--gold);font-size:14px}
+
+    /* CTA band — more impact */
+    .cta-band{padding:60px;border-radius:14px;background:linear-gradient(90deg,#b98f2f,#8e6f22);color:#070707;text-align:center}
+    .cta-band h3{font-family:var(--ff-serif);font-size:28px;margin-bottom:12px}
+    .cta-band p{color:#0b0b0b;margin-bottom:18px}
+    .cta-band .btn{background:#070707;color:var(--gold);padding:14px 28px;border-radius:999px;border:none;font-weight:700;cursor:pointer}
+
+    /* Footer */
+    footer{padding:40px 0;background:#050505;border-top:1px solid rgba(255,255,255,0.02)}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .footer-logo{display:flex;flex-direction:column;align-items:center;gap:10px}
+    .footer-logo img{height:56px}
+    .socials{display:flex;gap:12px;align-items:center}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.03);color:var(--muted);text-decoration:none}
+    .socials a:hover{color:var(--white);background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.06))}
+
+    /* Responsive tweaks */
+    @media (max-width:1000px){
+      .nav-links{display:none}
+      .brand img{height:46px}
+      .hero h1{font-size:36px}
+      .hero p.lead{font-size:15px}
+      .hero-inner{padding:80px 12px}
+      .container{width:92%}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner container">
+      <div class="brand">
+        <!-- IMPORTANT: Replace 'assets/logo.png' with your transparent logo file -->
+        <img src="assets/logo.png" alt="THE WHITE HOUSE logo" id="brand-logo">
+        <div class="word">THE WHITE HOUSE</div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why Choose Us</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home">
+    <section class="hero" role="banner">
+      <div class="hero-overlay"></div>
+      <div class="hero-inner container">
+        <!-- logo centered in hero too (optional visual) -->
+        <img src="assets/logo.png" alt="THE WHITE HOUSE logo" style="height:96px;margin-bottom:24px;">
+        <h1>Your time is gold, we shine and uphold</h1>
+        <p class="lead">Comprehensive cleaning and maintenance for homes, facades, gutters and vehicles — discreet, fast and professional.</p>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="#contact">Request Your Service</a>
+          <a class="btn-ghost" href="#services">See Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services container" style="padding-top:36px">
+      <h2 class="section-title">Our Services</h2>
+      <div class="grid">
+        <div class="services-grid">
+          <article class="service-card">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80" alt="Facade cleaning">
+            <h3>Facade Cleaning</h3>
+            <p>High-pressure & gentle chemical cleaning tailored to your facade material — masonry, stone or glass — restoring original beauty.</p>
+          </article>
+
+          <article class="service-card">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Gutter maintenance">
+            <h3>Gutter Maintenance</h3>
+            <p>Debris removal, inspection and protective treatments that prevent water damage and costly repairs.</p>
+          </article>
+
+          <article class="service-card">
+            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80" alt="Vehicle detailing">
+            <h3>Vehicle Detailing</h3>
+            <p>Premium exterior and interior detailing, paint-safe washes and protective ceramic coatings for lasting shine.</p>
+          </article>
+
+          <article class="service-card">
+            <img src="https://images.unsplash.com/photo-1600585154154-1787b9d9bca4?auto=format&fit=crop&w=1200&q=80" alt="Property care">
+            <h3>Property Care & Packages</h3>
+            <p>Seasonal inspections and maintenance packages that keep your entire property pristine year-round.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why" class="container">
+      <h2 class="section-title">Why Choose THE WHITE HOUSE</h2>
+      <div class="why-grid">
+        <div class="why">
+          <h4>Comprehensive Service</h4>
+          <p>One visit covers facades, gutters and vehicles — saving time while delivering impeccable results.</p>
+        </div>
+        <div class="why">
+          <h4>Preventive & Aesthetic Care</h4>
+          <p>We preserve value and appearance, protecting your investment with aesthetic restoration.</p>
+        </div>
+        <div class="why">
+          <h4>Flexibility & Convenience</h4>
+          <p>Flexible scheduling, discreet teams and fast execution that fits your lifestyle.</p>
+        </div>
+        <div class="why">
+          <h4>Trust & Professionalism</h4>
+          <p>Certified technicians, insurance coverage and documented quality controls for peace of mind.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="container">
+      <h2 class="section-title">Client Testimonials</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <p class="quote">“The team restored our facade — it looks brand new. Discreet, efficient and meticulous.”</p>
+          <div class="who">— Mariana R.</div>
+        </div>
+        <div class="testimonial">
+          <p class="quote">“Exceptional attention to detail. Our car maintained its shine for weeks after the ceramic service.”</p>
+          <div class="who">— Carlos D.</div>
+        </div>
+        <div class="testimonial">
+          <p class="quote">“Fast scheduling, polite staff, and the result exceeded expectations. Highly recommended.”</p>
+          <div class="who">— Sofia L.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section class="cta-band container" style="margin-top:28px">
+      <h3>Experience the gold standard of cleanliness.</h3>
+      <p>Request a personalized quote and secure a priority appointment with our premium teams.</p>
+      <div style="margin-top:18px">
+        <a href="#contact" class="btn-primary">GET A QUOTE</a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container" style="margin-top:40px">
+      <h2 class="section-title">Contact & Request</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start">
+        <div>
+          <p style="color:var(--muted);margin-bottom:12px">Fill the form for a tailored quote — include photos for a faster estimate.</p>
+
+          <!-- Placeholder form: replace action with your form handler -->
+          <form action="#" method="POST" style="display:grid;gap:10px">
+            <input name="name" placeholder="Full name" required style="padding:12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--white)">
+            <input name="email" type="email" placeholder="Email" required style="padding:12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--white)">
+            <input name="phone" placeholder="Phone (optional)" style="padding:12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--white)">
+            <select name="service" style="padding:12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--white)">
+              <option value="">Select service</option>
+              <option>Facade Cleaning</option>
+              <option>Gutter Maintenance</option>
+              <option>Vehicle Detailing</option>
+              <option>Property Care / Package</option>
+            </select>
+            <textarea name="details" rows="5" placeholder="Brief description / address" style="padding:12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--white)"></textarea>
+            <button class="btn-primary" type="submit">SEND REQUEST</button>
+          </form>
+        </div>
+
+        <aside style="background:var(--card-bg);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)">
+          <div style="font-weight:700;color:var(--gold);margin-bottom:6px">Contact Info</div>
+          <div style="color:var(--muted);line-height:1.6">
+            <div>Phone: +1 555 123 4567</div>
+            <div>Email: hello@thewhitehouse.example</div>
+            <div style="margin-top:10px">Service area: Local & surrounding regions</div>
+          </div>
+
+          <div style="margin-top:16px">
+            <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Follow us</div>
+            <div class="socials">
+              <!-- Instagram -->
+              <a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--gold)"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.5A4.5 4.5 0 1 0 16.5 13 4.5 4.5 0 0 0 12 8.5zM18.5 6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg>
+              </a>
+              <!-- Facebook -->
+              <a href="https://facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--gold)"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H8v-3h2.4V9.3c0-2.4 1.4-3.8 3.6-3.8 1 0 2 .08 2 .08v2.2h-1.1c-1.1 0-1.5.72-1.5 1.45V12H19l-.6 3.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+              </a>
+              <!-- TikTok -->
+              <a href="https://tiktok.com/" target="_blank" rel="noreferrer" aria-label="TikTok">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--gold)"><path d="M9 3v10a4 4 0 1 0 4-4V3h-4z"/></svg>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container footer-inner">
+        <div class="footer-logo">
+          <img src="assets/logo.png" alt="THE WHITE HOUSE logo (small)">
+          <div style="color:var(--muted);font-size:13px">THE WHITE HOUSE</div>
+        </div>
+
+        <div style="text-align:right">
+          <div style="color:var(--muted);font-size:14px;margin-bottom:8px">© 2025 THE WHITE HOUSE. All rights reserved.</div>
+          <div style="color:var(--muted);font-size:13px">Privacy • Terms • Service Area</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // NAV: change style on scroll
+    const nav = document.getElementById('navbar')
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 30) nav.classList.add('scrolled')
+      else nav.classList.remove('scrolled')
+    })
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href')
+        if(href.length > 1){
+          e.preventDefault()
+          const el = document.querySelector(href)
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'})
+        }
+      })
+    })
+  </script>
+</body>
+</html>
